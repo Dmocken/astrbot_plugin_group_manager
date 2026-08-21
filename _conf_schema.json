@@ -1,0 +1,367 @@
+{
+  "admins": {
+    "description": "全局管理员",
+    "type": "list",
+    "default": [],
+    "hint": "全局管理员 QQ 号列表，对所有群生效，拥有所有功能的最高权限。",
+    "obvious_hint": true
+  },
+  "groups": {
+    "description": "群配置",
+    "type": "template_list",
+    "hint": "为每个群（可填多个群号）单独配置各功能的启用状态、参数、文案、白名单与权限。点击「添加」新增一条群配置；同一条配置里 group_id 填多个群号即可让多个群共用同一套配置。注意：不同配置条目之间群号不能重复。",
+    "obvious_hint": true,
+    "templates": {
+      "group": {
+        "name": "群配置",
+        "items": {
+          "group_id": {
+            "description": "QQ 群号（可填多个）",
+            "type": "list",
+            "default": [],
+            "hint": "一条配置可填多个群号，这些群将共用本条目下的所有配置。不同条目之间群号不能重复。"
+          },
+          "ban_enabled": {
+            "description": "手动禁言/踢人/解禁",
+            "type": "bool",
+            "default": false,
+            "hint": "用法：/ban @用户 时长、/kick @用户、/unban @用户、/撤回消息（回复一条消息）。/ban 不写时长时默认禁言 10 分钟，时长支持 10、10m、1h、2d 格式。"
+          },
+          "random_ban_enabled": {
+            "description": "随机禁言",
+            "type": "bool",
+            "default": false,
+            "hint": "用法：直接发送 sm 或 smplus 即可触发（无需斜杠），普通成员禁言自己；管理员发送 sm @xxx 或 smplus @xxx 禁言被 @ 的人。"
+          },
+          "check_silent_enabled": {
+            "description": "静默成员检查",
+            "type": "bool",
+            "default": false,
+            "hint": "用法：/check 查看静默成员，/check kick 踢出静默成员。成员名单以合并转发发送。支持管理员私聊触发：/check 群号 或 /check 群号 kick"
+          },
+          "join_verify_enabled": {
+            "description": "加群审核（仅 OneBot V11）",
+            "type": "bool",
+            "default": false,
+            "hint": "用法：无需手动操作，自动处理加群申请（仅 OneBot V11 协议支持）"
+          },
+          "newban_enabled": {
+            "description": "新人禁言",
+            "type": "bool",
+            "default": false,
+            "hint": "用法：无需手动操作，新人入群自动禁言"
+          },
+          "rejoin_ban_enabled": {
+            "description": "退群重进重禁",
+            "type": "bool",
+            "default": false,
+            "hint": "用法：无需手动操作。用户退群后，在保留天数内再次进群时，按退群前禁言时长（无则用默认时长）重新禁言并发送警告。独立于新人禁言开关。"
+          },
+          "recall_enabled": {
+            "description": "撤回统计",
+            "type": "bool",
+            "default": false,
+            "hint": "用法：自动统计撤回，/recall 查看统计。支持管理员私聊触发：/recall 群号"
+          },
+          "allow_group_admin": {
+            "description": "允许该群群主/管理员操作",
+            "type": "bool",
+            "default": false
+          },
+          "allowed_users": {
+            "description": "群白名单",
+            "type": "list",
+            "default": [],
+            "hint": "支持控制插件的额外管理员（可选非群绿牌管理），可添加多个 QQ。"
+          },
+          "random_ban": {
+            "description": "本群随机禁言参数",
+            "type": "object",
+            "items": {
+              "sm_min": {
+                "description": "sm 最短禁言（秒）",
+                "type": "int",
+                "default": 1
+              },
+              "sm_max": {
+                "description": "sm 最长禁言（秒）",
+                "type": "int",
+                "default": 3600
+              },
+              "smplus_min": {
+                "description": "smplus 最短禁言（秒）",
+                "type": "int",
+                "default": 1
+              },
+              "smplus_max": {
+                "description": "smplus 最长禁言（秒）",
+                "type": "int",
+                "default": 28800
+              },
+              "sm_success_text": {
+                "description": "sm 禁言成功文案",
+                "type": "string",
+                "default": "随机禁言 {user} {sec} 秒。"
+              },
+              "smplus_success_text": {
+                "description": "smplus 禁言成功文案",
+                "type": "string",
+                "default": "随机禁言 {user} {sec} 秒。"
+              }
+            }
+          },
+          "check_silent": {
+            "description": "本群静默成员检查参数",
+            "type": "object",
+            "items": {
+              "silent_days": {
+                "description": "静默判定天数",
+                "type": "int",
+                "default": 3,
+                "hint": "超过该天数未发言视为静默成员。"
+              },
+              "unknown_join_policy": {
+                "description": "入群时间未知时的处理",
+                "type": "string",
+                "options": ["视为符合", "视为不符合"],
+                "default": "视为符合"
+              },
+              "skip_spoken": {
+                "description": "不踢出发言过的用户",
+                "type": "bool",
+                "default": true,
+                "hint": "开启后，仅踢出从未发言的用户；发言过但超时未发言的用户不踢出。关闭则所有超时用户均会被踢出。"
+              },
+              "notify_before_kick": {
+                "description": "踢人前私聊通知",
+                "type": "bool",
+                "default": false
+              },
+              "kick_notify_text": {
+                "description": "踢人通知内容",
+                "type": "text",
+                "default": "你因长期未发言已被移出群聊。",
+                "hint": "踢人前私聊通知的内容，支持 {group} 占位符表示群号。"
+              }
+            }
+          },
+          "join_verify": {
+            "description": "本群加群审核参数",
+            "type": "object",
+            "items": {
+              "qq_level_min": {
+                "description": "最低 QQ 等级",
+                "type": "int",
+                "default": 10,
+                "hint": "低于该等级的申请将暂缓通过。"
+              },
+              "delay_sec": {
+                "description": "暂缓时长（秒）",
+                "type": "int",
+                "default": 1800
+              },
+              "max_members": {
+                "description": "群满人数上限",
+                "type": "int",
+                "default": 2000
+              },
+              "full_text": {
+                "description": "群满拒绝文案",
+                "type": "text",
+                "default": "本群已满，暂时无法加入。"
+              },
+              "repeat_text": {
+                "description": "重复加群拒绝文案",
+                "type": "text",
+                "default": "你已被拒绝过，暂时无法再次申请。"
+              },
+              "agree_words": {
+                "description": "同意词列表",
+                "type": "list",
+                "default": ["是", "同意", "愿意", "可以", "ok", "yes"],
+                "hint": "入群问题答案命中这些词视为同意。"
+              },
+              "refuse_words": {
+                "description": "拒绝词列表",
+                "type": "list",
+                "default": ["否", "不", "不同意", "不愿意", "no"],
+                "hint": "入群问题答案命中这些词视为拒绝。"
+              }
+            }
+          },
+          "newban": {
+            "description": "本群新人禁言参数",
+            "type": "object",
+            "items": {
+              "mute_sec": {
+                "description": "新人禁言时长（秒）",
+                "type": "int",
+                "default": 180
+              },
+              "welcome_text": {
+                "description": "欢迎文案",
+                "type": "text",
+                "default": "欢迎新人，请先阅读群规。"
+              }
+            }
+          },
+          "rejoin_ban": {
+            "description": "本群退群重进重禁参数",
+            "type": "object",
+            "hint": "独立于新人禁言。用户退群后，在保留天数内再次进群时，按退群前禁言时长（无记录则用默认时长）重新禁言并发送警告。",
+            "items": {
+              "keep_days": {
+                "description": "退群记录保留天数",
+                "type": "int",
+                "default": 7,
+                "hint": "用户退群后，退群记录保留多少天。此期间内再次进群将触发重禁。"
+              },
+              "default_mute_sec": {
+                "description": "默认禁言时长（秒）",
+                "type": "int",
+                "default": 180,
+                "hint": "用户退群前无禁言记录时，重新进群使用此时长禁言。"
+              },
+              "rejoin_text": {
+                "description": "退群重进警告文案",
+                "type": "text",
+                "default": "检测到重复加群，已重新禁言。",
+                "hint": "用户退群后在保留天数内再次进群时发送的警告消息。"
+              }
+            }
+          },
+          "recall_stats": {
+            "description": "本群撤回统计参数",
+            "type": "object",
+            "items": {
+              "remind_thresholds": {
+                "description": "提醒阈值",
+                "type": "list",
+                "default": [3, 5],
+                "hint": "撤回次数达到这些值时提醒，如 [3,5] 表示第 3、5 次提醒。"
+              },
+              "remind_text": {
+                "description": "提醒文案",
+                "type": "string",
+                "default": "{name} 已撤回 {count} 次消息",
+                "hint": "支持 {name}（用户）和 {count}（次数）占位符。"
+              }
+            }
+          },
+          "messages": {
+            "description": "本群提示文案自定义",
+            "type": "object",
+            "hint": "本群所有命令的提示语均可自定义，支持 {user}、{sec}、{count}、{names} 等占位符。留空使用默认文案。",
+            "items": {
+              "group_only": {
+                "description": "非群聊使用提示",
+                "type": "string",
+                "default": "请在群聊中使用此命令。"
+              },
+              "private_need_group": {
+                "description": "私聊未携带群号提示",
+                "type": "string",
+                "default": "请在私聊中携带目标群号。"
+              },
+              "group_disabled": {
+                "description": "目标群未启用功能提示",
+                "type": "string",
+                "default": "该群未启用此功能。"
+              },
+              "no_permission": {
+                "description": "无权限提示",
+                "type": "string",
+                "default": "你没有权限使用此命令。"
+              },
+              "ban_need_at": {
+                "description": "ban 未@目标提示",
+                "type": "string",
+                "default": "请 @ 要禁言的用户。"
+              },
+              "ban_duration_error": {
+                "description": "ban 时长格式错误提示",
+                "type": "string",
+                "default": "时长格式错误，例如：/ban @用户 10m"
+              },
+              "ban_success": {
+                "description": "ban 成功提示",
+                "type": "string",
+                "default": "已禁言 {user} {sec} 秒。"
+              },
+              "kick_need_at": {
+                "description": "kick 未@目标提示",
+                "type": "string",
+                "default": "请 @ 要踢出的用户。"
+              },
+              "kick_success": {
+                "description": "kick 成功提示",
+                "type": "string",
+                "default": "已踢出 {user}。"
+              },
+              "unban_need_at": {
+                "description": "unban 未@目标提示",
+                "type": "string",
+                "default": "请 @ 要解禁的用户。"
+              },
+              "unban_success": {
+                "description": "unban 成功提示",
+                "type": "string",
+                "default": "已解除 {user} 的禁言。"
+              },
+              "random_need_at": {
+                "description": "sm/smplus 未@目标提示",
+                "type": "string",
+                "default": "请 @ 要随机禁言的用户。"
+              },
+              "recall_need_reply": {
+                "description": "撤回未回复消息提示",
+                "type": "string",
+                "default": "请回复一条消息来撤回。"
+              },
+              "recall_success": {
+                "description": "撤回成功提示",
+                "type": "string",
+                "default": "已撤回该消息。"
+              },
+              "check_fetch_failed": {
+                "description": "check 获取成员失败提示",
+                "type": "string",
+                "default": "获取群成员列表失败。"
+              },
+              "check_none": {
+                "description": "check 无静默成员提示",
+                "type": "string",
+                "default": "没有静默成员。"
+              },
+              "check_result": {
+                "description": "check 结果文案",
+                "type": "string",
+                "default": "静默成员（{count} 人）：\n{names}"
+              },
+              "check_kicked": {
+                "description": "check kick 完成提示",
+                "type": "string",
+                "default": "已移出 {count} 名静默成员。"
+              },
+              "check_list_sent": {
+                "description": "check 名单已发送提示",
+                "type": "string",
+                "default": "已发送 {count} 名静默成员名单。"
+              },
+              "recall_none": {
+                "description": "recall 无记录提示",
+                "type": "string",
+                "default": "本群暂无撤回记录。"
+              },
+              "ban_list_none": {
+                "description": "禁言列表为空提示",
+                "type": "string",
+                "default": "当前没有正在禁言中的成员。"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

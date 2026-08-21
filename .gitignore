@@ -1,0 +1,9 @@
+# CodeBuddy 项目数据
+.codebuddy/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
