@@ -1,5 +1,5 @@
-name: astrbot_group_manager
+name: Q群管理
 desc: 群管理插件合集：手动禁言/踢人/解禁、随机禁言、静默成员检查、加群审核、新人禁言、撤回统计。
 author: Dmocken
-repo: ""
-version: 1.0.0
+repo: "https://github.com/Dmocken/astrbot_plugin_group_manager"
+version: 0.0.1
